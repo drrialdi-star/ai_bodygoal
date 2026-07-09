@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Weight Loss Trainer</title>
+    <!-- Google Fonts: Outfit for a modern, sleek look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: BMI Calculator & Info -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-dumbbell"></i> FitBot</h2>
+                <p>AI Weight Loss Trainer</p>
+            </div>
+            
+            <div class="bmi-section glass-panel">
+                <h3>Kalkulator BMI</h3>
+                <div class="input-group">
+                    <label for="weight">Berat (kg)</label>
+                    <input type="number" id="weight" placeholder="Cth: 75">
+                </div>
+                <div class="input-group">
+                    <label for="height">Tinggi (cm)</label>
+                    <input type="number" id="height" placeholder="Cth: 170">
+                </div>
+                <button id="calc-bmi-btn" class="primary-btn">Hitung BMI</button>
+                
+                <div id="bmi-result" class="bmi-result hidden">
+                    <div class="bmi-score" id="bmi-score">0.0</div>
+                    <div class="bmi-category" id="bmi-category">Kategori</div>
+                </div>
+            </div>
+
+            <div class="suggestion-section">
+                <h3>Saran Topik</h3>
+                <button class="suggestion-btn" onclick="sendSuggestion('Buatkan jadwal olahraga pemula')">Jadwal Olahraga Pemula</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('Menu diet defisit kalori')">Menu Diet Defisit Kalori</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('Cara mengecilkan perut buncit')">Tips Mengecilkan Perut</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="avatar-container">
+                    <div class="bot-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="status-indicator"></div>
+                </div>
+                <div class="header-info">
+                    <h2>FitBot Assistant</h2>
+                    <p>Online & siap membantu dietmu</p>
+                </div>
+            </header>
+
+            <div class="chat-box" id="chat-box">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Halo! Saya FitBot, pelatih AI pribadimu. 💪 Saya siap bantu kamu mencapai target berat badan ideal. Ada yang ingin ditanyakan tentang diet atau olahraga hari ini?
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator hidden" id="typing-indicator">
+                <span></span><span></span><span></span>
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Tanyakan seputar diet, kalori, atau olahraga..." autocomplete="off">
+                <button id="send-btn" class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
